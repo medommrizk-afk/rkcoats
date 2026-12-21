@@ -315,3 +315,4 @@ html[dir=rtl] .meas b{text-align:right}
 .pcard .pic video.lv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .6s}
 .pcard .pic video.lv.on{opacity:1}
 .pcard:hover .pic video.lv{opacity:0}
+.chap li span{white-space:nowrap;display:inline-block}
