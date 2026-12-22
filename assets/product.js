@@ -24,7 +24,7 @@
       const done = () => { got++; if (prog) prog(got / P.sheets); res(); };
       im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(done, done);
       im.onerror = done;
-      im.src = P.path + k + '-s' + s + '.jpg';
+      im.src = P.path + k + '-s' + s + '.jpg?v=2';
       imgs[s] = im;
     }))).then(() => imgs);
     return sets[k];
@@ -100,7 +100,7 @@
     const front = Math.abs((((pos % N) + N) % N)) < .01 || Math.abs((((pos % N) + N) % N) - N) < .01;
     if (!front) return liveOff();
     if (liveKey === color.k && !live.paused && live.classList.contains('on')) return;
-    if (liveKey !== color.k) { liveKey = color.k; live.src = P.live + color.k + '.mp4'; live.preload = 'auto'; }
+    if (liveKey !== color.k) { liveKey = color.k; live.src = P.live + color.k + '.mp4?v=2'; live.preload = 'auto'; }
     clearTimeout(live._t);
     const show = () => { if (mode === 'rest') live.classList.add('on'); };
     try { live.currentTime = 0; } catch (e) {}
