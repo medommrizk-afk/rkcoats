@@ -142,13 +142,16 @@ window.rkPlay = (() => {
       e.preventDefault();
       const v = id => document.getElementById(id).value.trim();
       const p = window.RK_PRODUCTS.find(x => x.id === v('f-product'));
-      const lines = ['السلام عليكم، عندي طلب من موقع RK Coats:'];
-      if (v('f-name')) lines.push('الاسم: ' + v('f-name'));
-      if (p) lines.push('المنتج: ' + p.ar);
-      if (v('f-size')) lines.push('المقاس: ' + v('f-size'));
-      if (v('f-qty')) lines.push('الكمية: ' + v('f-qty'));
+      const isAr = root.lang === 'ar';
+      const L = isAr ? {hi: 'السلام عليكم، عندي طلب من موقع RK Coats:', name: 'الاسم: ', prod: 'المنتج: ', size: 'المقاس: ', qty: 'الكمية: ', link: 'رابط المنتج: '}
+                  : {hi: 'Hello, I have an order from the RK Coats website:', name: 'Name: ', prod: 'Product: ', size: 'Size: ', qty: 'Quantity: ', link: 'Product link: '};
+      const lines = [L.hi];
+      if (v('f-name')) lines.push(L.name + v('f-name'));
+      if (p) lines.push(L.prod + (isAr ? p.ar : p.en));
+      if (v('f-size')) lines.push(L.size + v('f-size'));
+      if (v('f-qty')) lines.push(L.qty + v('f-qty'));
       if (v('f-msg')) lines.push(v('f-msg'));
-      if (p) lines.push('', 'رابط المنتج: ' + (/(^|\.)rkcoats\.com$/.test(location.hostname) ? location.protocol + '//' + location.host : 'http://rkcoats.com') + '/' + p.id + '.html');
+      if (p) lines.push('', L.link + (/(^|\.)rkcoats\.com$/.test(location.hostname) ? location.protocol + '//' + location.host : 'http://rkcoats.com') + '/' + p.id + '.html');
       const url = 'https://wa.me/966508061505?text=' + encodeURIComponent(lines.join('\n'));
       const a = document.getElementById('f-open'); a.href = url; a.hidden = false; a.click();
     });

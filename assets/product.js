@@ -162,14 +162,13 @@
   const link = () => base + '/' + P.id + '.html?c=' + encodeURIComponent(color.k) + (size ? '&s=' + encodeURIComponent(size) : '') + '&q=' + qty;
   const wa = document.getElementById('wa');
   function order() {
-    const lines = ['السلام عليكم، أبغى أطلب من RK Coats:', '',
-      'المنتج: ' + P.ar + ' (' + P.en + ')',
-      'اللون: ' + color.ar + ' (' + color.en + ')',
-      'المقاس: ' + (size || 'لم أحدد بعد')];
-    lines.push('الكمية: ' + qty, '', 'رابط الطلب: ' + link());
+    const a = ar();
+    const lines = a
+      ? ['السلام عليكم، أبغى أطلب من RK Coats:', '', 'المنتج: ' + P.ar, 'اللون: ' + color.ar, 'المقاس: ' + (size || 'لم أحدد بعد'), 'الكمية: ' + qty, '', 'رابط الطلب: ' + link()]
+      : ['Hello, I would like to order from RK Coats:', '', 'Product: ' + P.en, 'Colour: ' + color.en, 'Size: ' + (size || 'Not chosen yet'), 'Quantity: ' + qty, '', 'Order link: ' + link()];
     wa.href = 'https://wa.me/966508061505?text=' + encodeURIComponent(lines.join('\n'));
   }
-  document.addEventListener('rk:lang', () => { cname.textContent = ar() ? color.ar : color.en; if (size) setSize(size); });
+  document.addEventListener('rk:lang', () => { cname.textContent = ar() ? color.ar : color.en; if (size) setSize(size); order(); });
   const qs = new URLSearchParams(location.search);
   const ci = P.colors.findIndex(c => c.k === qs.get('c'));
   setColor(ci >= 0 ? ci : 0);
