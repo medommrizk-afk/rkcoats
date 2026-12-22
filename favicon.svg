@@ -1,0 +1,5 @@
+<svg id="s" viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg"><defs>
+<path id="pL" d="M0 -5C-1.2 -15 -8 -27 -8 -38.5A8 8 0 0 1 8 -38.5C8 -27 1.2 -15 0 -5Z"></path>
+<path id="pS" d="M0 -5C-1.2 -13 -6.8 -20 -6.8 -29A6.8 6.8 0 0 1 6.8 -29C6.8 -20 1.2 -13 0 -5Z"></path></defs>
+<rect x="-60" y="-60" width="120" height="120" fill="#141416"></rect>
+<g fill="#ef4b42" transform="scale(1.02)"><use href="#pL"></use><use href="#pL" transform="rotate(90)"></use><use href="#pL" transform="rotate(180)"></use><use href="#pL" transform="rotate(270)"></use><use href="#pS" transform="rotate(45)"></use><use href="#pS" transform="rotate(135)"></use><use href="#pS" transform="rotate(225)"></use><use href="#pS" transform="rotate(315)"></use></g></svg>
