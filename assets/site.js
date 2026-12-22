@@ -20,7 +20,7 @@
 
   const tick = document.getElementById('tick');
   if (tick) {
-    const words = ['Lab Coats', 'Scrubs', 'Jackets', 'Saudi Brand', 'From Saudi to the World'];
+    const words = ['Lab Coats', 'Scrubs', 'Jackets', 'Saudi Brand', 'From Jeddah to the World'];
     const flw = '<svg viewBox="-50 -50 100 100"><g fill="#ef4b42"><use href="#petals"/></g></svg>';
     const once = words.map(w => `<span>${w}${flw}</span>`).join('');
     tick.innerHTML = once + once;
