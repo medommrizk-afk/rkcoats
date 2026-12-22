@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=1797897759">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -83,7 +83,6 @@
         <li><i><b></b></i><span><span class="ar">القماش</span><span class="en">Fabric</span></span></li>
         <li><i><b></b></i><span><span class="ar">اللاب كوت</span><span class="en">Lab coat</span></span></li>
       </ol>
-      <button id="pp" type="button" aria-label="Pause animation" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="ppi" d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg></button>
     </div>
   </div>
 
@@ -105,7 +104,6 @@
     </div>
     <div class="screen">
       <video id="team" muted playsinline loop preload="metadata" poster="video/group-poster.jpg" data-hd="video/group-hd.mp4" data-sd="video/group-web.mp4" aria-label="Four models in blue, white, burgundy and black RK Coats medical wear stand side by side and move naturally"></video>
-      <span class="live" aria-hidden="true"><b></b>LIVE LOOK</span>
       <div class="tags" dir="ltr">
         <a href="products.html" style="left:22%"><i style="background:#6f8fcf"></i><span class="ar">جاكيت طبي</span><span class="en">Medical jacket</span></a>
         <a href="products.html" style="left:41%"><i style="background:#fff"></i><span class="ar">سكراب أبيض</span><span class="en">White scrubs</span></a>
@@ -153,12 +151,12 @@
   </div>
 </footer>
 <a class="fab" href="https://wa.me/966508061505" aria-label="WhatsApp"><svg width="30" height="30" aria-hidden="true"><use href="#i-wa"/></svg></a>
-<script src="assets/data.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/data.js?v=1797897759"></script>
+<script src="assets/site.js?v=1797897759"></script>
 <script>
 {
   const root = document.documentElement;
-  const stage = document.getElementById('stage'), pp = document.getElementById('pp'), ppi = document.getElementById('ppi');
+  const stage = document.getElementById('stage'), pp = document.getElementById('pp') || document.createElement('button'), ppi = document.getElementById('ppi') || document.createElementNS('http://www.w3.org/2000/svg', 'path');
   const vids = [document.getElementById('vA'), document.getElementById('vB')];
   const caps = [...stage.querySelectorAll('.cap div')];
   const fills = [...stage.querySelectorAll('.chap li i b')];
@@ -166,7 +164,7 @@
   const big = matchMedia('(min-width: 901px)').matches && (devicePixelRatio || 1) >= 1;
   vids.forEach(v => { v.src = big ? v.dataset.hd : v.dataset.sd; });
   const SPLIT = 6.2;
-  let cur = 0, paused = still.matches;
+  let cur = 0, paused = false;
   const setPP = () => {
     pp.setAttribute('aria-pressed', paused);
     pp.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
@@ -211,7 +209,7 @@
   const team = document.getElementById('team');
   team.src = big ? team.dataset.hd : team.dataset.sd;
   const tio = new IntersectionObserver(es => {
-    if (es[0].isIntersecting && !still.matches) team.play().catch(() => {}); else team.pause();
+    if (es[0].isIntersecting && true) team.play().catch(() => {}); else team.pause();
   }, {threshold: .25});
   tio.observe(team);
 }

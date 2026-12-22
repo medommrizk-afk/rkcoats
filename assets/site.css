@@ -317,3 +317,4 @@ html[dir=rtl] .meas b{text-align:right}
 .pcard:hover .pic video.lv{opacity:0}
 .chap li span{white-space:nowrap;display:inline-block}
 @media (prefers-reduced-motion:reduce){.ticker .row{animation:tick 80s linear infinite!important}.track{animation:tick 120s linear infinite!important}}
+.chap{inset-inline-end:clamp(16px,3vw,36px)}.chap li span span{background:none;padding:0;border-radius:0}
