@@ -151,7 +151,7 @@ window.rkPlay = (() => {
       if (v('f-size')) lines.push(L.size + v('f-size'));
       if (v('f-qty')) lines.push(L.qty + v('f-qty'));
       if (v('f-msg')) lines.push(v('f-msg'));
-      if (p) lines.push('', L.link + (/(^|\.)rkcoats\.com$/.test(location.hostname) ? location.protocol + '//' + location.host : 'http://rkcoats.com') + '/' + p.id + '.html');
+      if (p) lines.push('', L.link + (/(^|\.)rkcoats\.com$/.test(location.hostname) ? location.protocol + '//' + location.host : 'https://rkcoats.com') + '/' + p.id + '.html');
       const url = 'https://wa.me/966508061505?text=' + encodeURIComponent(lines.join('\n'));
       const a = document.getElementById('f-open'); a.href = url; a.hidden = false; a.click();
     });

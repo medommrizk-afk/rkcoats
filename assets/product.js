@@ -158,7 +158,7 @@
   if (qIn) qIn.addEventListener('change', () => setQty(qIn.value));
 
   // the order link reopens this page with the same colour, size and quantity selected
-  const base = /(^|\.)rkcoats\.com$/.test(location.hostname) ? location.protocol + '//' + location.host : 'http://rkcoats.com';
+  const base = /(^|\.)rkcoats\.com$/.test(location.hostname) ? location.protocol + '//' + location.host : 'https://rkcoats.com';
   const link = () => base + '/' + P.id + '.html?c=' + encodeURIComponent(color.k) + (size ? '&s=' + encodeURIComponent(size) : '') + '&q=' + qty;
   const wa = document.getElementById('wa');
   function order() {
