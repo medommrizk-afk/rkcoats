@@ -319,3 +319,4 @@ html[dir=rtl] .meas b{text-align:right}
 @media (prefers-reduced-motion:reduce){.ticker .row{animation:tick 40s linear infinite!important}.track{animation:tick 60s linear infinite!important}}
 .chap{inset-inline-end:clamp(16px,3vw,36px)}.chap li span span{background:none;padding:0;border-radius:0}
 .ticker+.band{padding-top:clamp(56px,8vw,96px)!important}
+.hero .copy p.saudi{color:#ef4b42;font-weight:600;margin-bottom:-6px}
