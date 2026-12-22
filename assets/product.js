@@ -104,7 +104,7 @@
     clearTimeout(live._t);
     const show = () => { if (mode === 'rest') live.classList.add('on'); };
     try { live.currentTime = 0; } catch (e) {}
-    const pr = live.play();
+    const pr = window.rkPlay ? rkPlay(live) : live.play();
     if (pr && pr.then) pr.then(() => { if (live.requestVideoFrameCallback) live.requestVideoFrameCallback(show); else setTimeout(show, 60); }, () => {});
   }
   if (live && 'IntersectionObserver' in window) new IntersectionObserver(es => { liveSeen = es[0].isIntersecting; liveSeen ? liveSync() : liveOff(); }).observe(viewer);

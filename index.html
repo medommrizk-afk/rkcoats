@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797899426">
+<link rel="stylesheet" href="assets/site.css?v=1797899534">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -153,8 +153,8 @@
   </div>
 </footer>
 <a class="fab" href="https://wa.me/966508061505" aria-label="WhatsApp"><svg width="30" height="30" aria-hidden="true"><use href="#i-wa"/></svg></a>
-<script src="assets/data.js?v=1797899426"></script>
-<script src="assets/site.js?v=1797899426"></script>
+<script src="assets/data.js?v=1797899534"></script>
+<script src="assets/site.js?v=1797899534"></script>
 <script>
 {
   const root = document.documentElement;
@@ -176,7 +176,7 @@
     cur = i;
     vids.forEach((v, k) => v.classList.toggle('on', k === i));
     const v = vids[i]; v.currentTime = 0;
-    if (!paused) v.play().catch(() => {});
+    if (!paused) rkPlay(v).catch(() => {});
     if (i === 0) fills.forEach(f => f.style.width = '0');
   };
   const tick = () => {
@@ -197,13 +197,13 @@
   vids[1].addEventListener('ended', () => show(0));
   pp.addEventListener('click', () => {
     paused = !paused; setPP();
-    if (paused) vids[cur].pause(); else vids[cur].play().catch(() => {});
+    if (paused) vids[cur].pause(); else rkPlay(vids[cur]).catch(() => {});
   });
   setPP();
-  if (!paused) vids[0].play().catch(() => {});
+  if (!paused) rkPlay(vids[0]).catch(() => {});
   const vio = new IntersectionObserver(es => {
     if (paused) return;
-    if (es[0].isIntersecting) vids[cur].play().catch(() => {}); else vids[cur].pause();
+    if (es[0].isIntersecting) rkPlay(vids[cur]).catch(() => {}); else vids[cur].pause();
   });
   vio.observe(stage);
   requestAnimationFrame(tick);
@@ -211,7 +211,7 @@
   const team = document.getElementById('team');
   team.src = big ? team.dataset.hd : team.dataset.sd;
   const tio = new IntersectionObserver(es => {
-    if (es[0].isIntersecting && true) team.play().catch(() => {}); else team.pause();
+    if (es[0].isIntersecting && true) rkPlay(team).catch(() => {}); else team.pause();
   }, {threshold: .25});
   tio.observe(team);
 }

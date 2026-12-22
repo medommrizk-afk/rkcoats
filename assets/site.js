@@ -1,3 +1,21 @@
+// Safari-safe autoplay: force muted/inline, retry when data arrives, and fall back to the first tap or click if the browser still blocks it (e.g. Low Power Mode)
+window.rkPlay = (() => {
+  const waiting = new Set();
+  const kick = () => waiting.forEach(v => { const p = v.play(); if (p && p.then) p.then(() => waiting.delete(v), () => {}); });
+  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(e => addEventListener(e, kick, {passive: true}));
+  return v => {
+    if (!v) return Promise.resolve();
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    const p = v.play();
+    if (!p || !p.then) return Promise.resolve();
+    return p.then(() => { waiting.delete(v); }, () => {
+      waiting.add(v);
+      v.addEventListener('canplay', () => { const q = v.play(); if (q && q.catch) q.then(() => waiting.delete(v), () => {}); }, {once: true});
+      throw new Error('blocked');
+    });
+  };
+})();
 {
   const root = document.documentElement;
   const langBtn = document.getElementById('lang');
@@ -49,7 +67,7 @@
       const v = e.target;
       if (e.isIntersecting) {
         if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('on'), {once: true}); }
-        v.play().catch(() => {});
+        rkPlay(v).catch(() => {});
       } else v.pause();
     }), {rootMargin: '120px'});
     lvs.forEach(v => io.observe(v));
