@@ -18,7 +18,7 @@ html[lang=en] h1,html[lang=en] h2{letter-spacing:-.025em}
 .btn.red:hover{background:#b92c25;border-color:#b92c25}
 .btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
 header{position:sticky;top:0;z-index:30;background:rgba(14,14,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;direction:ltr;flex:none}
@@ -84,7 +84,7 @@ html[dir=rtl] .chap li i b{margin-inline-start:0}
   .copy{padding-block:36px 48px}
   .cap{bottom:84px}
 }
-@media (prefers-reduced-motion:reduce){.copy>*{animation:none}}
+
 .team{background:var(--bg2);padding-block:clamp(48px,6vw,88px) clamp(56px,7vw,96px)}
 .team .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:clamp(24px,3vw,36px)}
 .team .head p{color:var(--mute);margin:0;max-width:30em}
@@ -157,7 +157,7 @@ html[dir=rtl] .chap li i b{margin-inline-start:0}
 .look:hover .track{animation-play-state:paused}
 .track img{width:clamp(200px,20vw,280px);aspect-ratio:3/4;object-fit:cover;object-position:50% 16%;border-radius:20px;background:#dedad6;flex:none}
 .track img:nth-child(even){margin-top:40px}
-@media (prefers-reduced-motion:reduce){.look .strip{overflow-x:auto}}
+
 .why{background:var(--cream);color:var(--cInk)}
 .why .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
 .why .top p{color:var(--cMute);margin:0;max-width:30em}

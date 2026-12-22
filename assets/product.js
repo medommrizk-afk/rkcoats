@@ -64,7 +64,7 @@
   const tween = target => {
     if (!cur) return;
     from = pos; to = target; t0 = performance.now();
-    dur = calm.matches ? 1 : Math.max(600, 1600 * Math.abs(to - from) / Q);
+    dur = Math.max(600, 1600 * Math.abs(to - from) / Q);
     mode = 'tween'; kick();
   };
   const mark = () => { const q = ((Math.round(pos / Q) % 4) + 4) % 4; degBtns.forEach((b, k) => b.classList.toggle('on', k === q)); };
@@ -96,7 +96,7 @@
     live._t = setTimeout(() => { if (!live.classList.contains('on')) { live.pause(); try { live.currentTime = 0; } catch (e) {} } }, 200);
   };
   function liveSync() {
-    if (!live || !P.live || calm.matches || !cur || !liveSeen || mode !== 'rest') return liveOff();
+    if (!live || !P.live || !cur || !liveSeen || mode !== 'rest') return liveOff();
     const front = Math.abs((((pos % N) + N) % N)) < .01 || Math.abs((((pos % N) + N) % N) - N) < .01;
     if (!front) return liveOff();
     if (liveKey === color.k && !live.paused && live.classList.contains('on')) return;

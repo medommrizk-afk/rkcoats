@@ -44,7 +44,7 @@
 
   // product cards: "live look" loops play only while on screen
   const lvs = [...document.querySelectorAll('.pcard video.lv')];
-  if (lvs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  if (lvs.length && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
       if (e.isIntersecting) {
