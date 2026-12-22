@@ -166,7 +166,6 @@
       'المنتج: ' + P.ar + ' (' + P.en + ')',
       'اللون: ' + color.ar + ' (' + color.en + ')',
       'المقاس: ' + (size || 'لم أحدد بعد')];
-    if (size && S.rows[size]) lines.push('القياسات: ' + S.cols.map(c => c.ar + ' ' + S.rows[size][c.k] + ' سم').join('، '));
     lines.push('الكمية: ' + qty, '', 'رابط الطلب: ' + link());
     wa.href = 'https://wa.me/966508061505?text=' + encodeURIComponent(lines.join('\n'));
   }
