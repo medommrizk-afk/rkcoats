@@ -80,6 +80,31 @@ window.rkPlay = (() => {
     track.innerHTML = row + row;
   }
 
+  // marquees run on measured pixel distances: WebKit freezes a CSS translateX(-50%) when the row
+  // was empty or narrower at animation start (content filled by JS, fonts and images arriving late)
+  const marquee = (el, speed, hoverEl) => {
+    if (!el) return;
+    let anim = null, t = 0;
+    const start = () => {
+      const w = el.scrollWidth / 2;
+      if (w < 50) return;
+      let frac = 0;
+      if (anim) { const d = anim.effect.getTiming().duration; frac = ((anim.currentTime || 0) % d) / d; anim.cancel(); }
+      el.style.animation = 'none';
+      const dur = w / speed * 1000;
+      anim = el.animate([{transform: 'translateX(0)'}, {transform: 'translateX(' + (-w) + 'px)'}], {duration: dur, iterations: Infinity});
+      anim.currentTime = frac * dur;
+    };
+    const soon = () => { clearTimeout(t); t = setTimeout(start, 120); };
+    start();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
+    addEventListener('load', soon); addEventListener('resize', soon);
+    el.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', soon); });
+    if (hoverEl) { hoverEl.addEventListener('mouseenter', () => anim && anim.pause()); hoverEl.addEventListener('mouseleave', () => anim && anim.play()); }
+  };
+  marquee(document.getElementById('tick'), 45);
+  marquee(document.getElementById('track'), 40, document.querySelector('.look'));
+
   const fgrid = document.getElementById('fgrid');
   if (fgrid) {
     const ic = {
@@ -123,6 +148,7 @@ window.rkPlay = (() => {
       if (v('f-size')) lines.push('المقاس: ' + v('f-size'));
       if (v('f-qty')) lines.push('الكمية: ' + v('f-qty'));
       if (v('f-msg')) lines.push(v('f-msg'));
+      if (p) lines.push('', 'رابط المنتج: ' + (/(^|\.)rkcoats\.com$/.test(location.hostname) ? location.protocol + '//' + location.host : 'http://rkcoats.com') + '/' + p.id + '.html');
       const url = 'https://wa.me/966508061505?text=' + encodeURIComponent(lines.join('\n'));
       const a = document.getElementById('f-open'); a.href = url; a.hidden = false; a.click();
     });

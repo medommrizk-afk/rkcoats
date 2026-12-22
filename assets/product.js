@@ -151,11 +151,29 @@
   };
   szBtns.forEach(b => b.addEventListener('click', () => setSize(b.dataset.s)));
 
+  const qIn = document.getElementById('qty');
+  let qty = 1;
+  const setQty = n => { qty = Math.max(1, Math.min(999, parseInt(n, 10) || 1)); if (qIn) qIn.value = qty; order(); };
+  document.querySelectorAll('.qty button').forEach(b => b.addEventListener('click', () => setQty(qty + (+b.dataset.d))));
+  if (qIn) qIn.addEventListener('change', () => setQty(qIn.value));
+
+  // the order link reopens this page with the same colour, size and quantity selected
+  const base = /(^|\.)rkcoats\.com$/.test(location.hostname) ? location.protocol + '//' + location.host : 'http://rkcoats.com';
+  const link = () => base + '/' + P.id + '.html?c=' + encodeURIComponent(color.k) + (size ? '&s=' + encodeURIComponent(size) : '') + '&q=' + qty;
   const wa = document.getElementById('wa');
   function order() {
-    const lines = ['السلام عليكم، أبغى أطلب من RK Coats:', 'المنتج: ' + P.ar, 'اللون: ' + color.ar, 'المقاس: ' + (size || 'لم أحدد بعد')];
+    const lines = ['السلام عليكم، أبغى أطلب من RK Coats:', '',
+      'المنتج: ' + P.ar + ' (' + P.en + ')',
+      'اللون: ' + color.ar + ' (' + color.en + ')',
+      'المقاس: ' + (size || 'لم أحدد بعد')];
+    if (size && S.rows[size]) lines.push('القياسات: ' + S.cols.map(c => c.ar + ' ' + S.rows[size][c.k] + ' سم').join('، '));
+    lines.push('الكمية: ' + qty, '', 'رابط الطلب: ' + link());
     wa.href = 'https://wa.me/966508061505?text=' + encodeURIComponent(lines.join('\n'));
   }
   document.addEventListener('rk:lang', () => { cname.textContent = ar() ? color.ar : color.en; if (size) setSize(size); });
-  setColor(0); setSize(S.def);
+  const qs = new URLSearchParams(location.search);
+  const ci = P.colors.findIndex(c => c.k === qs.get('c'));
+  setColor(ci >= 0 ? ci : 0);
+  setSize(S.order.includes(qs.get('s')) ? qs.get('s') : S.def);
+  setQty(qs.get('q') || 1);
 }

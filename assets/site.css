@@ -321,3 +321,8 @@ html[dir=rtl] .meas b{text-align:right}
 .ticker+.band{padding-top:clamp(56px,8vw,96px)!important}
 .hero .copy p.saudi{color:#ef4b42;font-weight:600;margin-bottom:-6px}
 .seal .seal-ar text{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;letter-spacing:0}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:48px;height:48px;border:0;background:transparent;color:var(--ink);font:600 22px/1 Inter,sans-serif;cursor:pointer}
+.qty button:hover{background:rgba(255,255,255,.06)}
+.qty input{width:56px;height:48px;border:0;background:transparent;color:var(--ink);text-align:center;font:600 17px Inter,sans-serif;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
